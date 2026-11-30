@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-11-30",
+  "path": "2026/11/30-weekly.html",
+  "kind": "weekly",
+  "kind_label": "주간 프리뷰",
+  "one_liner": "지난주는 반도체가 흔들렸지만 금요일 기술주가 크게 반등해 지수가 올랐고, 금리 부담은 남았습니다. 이번 주는 금요일 고용보고서와 엔비디아 CEO 청문회가 방향을 가를 전망입니다.",
+  "score": 74,
+  "label": "RISK ON"
+ },
+ {
   "date": "2026-11-29",
   "path": "2026/11/29-sunday.html",
   "kind": "sunday",
