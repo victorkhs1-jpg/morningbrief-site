@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-01",
+  "path": "2026/12/01.html",
+  "kind": "daily",
+  "kind_label": "데일리",
+  "one_liner": "AI·반도체주 저가 매수로 기술주가 반등했고, 구글이 상승을 이끌었습니다",
+  "score": 69,
+  "label": "RISK ON"
+ },
+ {
   "date": "2026-11-30",
   "path": "2026/11/30-weekly.html",
   "kind": "weekly",
