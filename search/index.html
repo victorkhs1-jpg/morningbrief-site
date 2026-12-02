@@ -15,15 +15,21 @@ input{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);b
 input:focus{border-color:var(--accent)}
 .tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 12px;border-radius:999px;font-size:13px;cursor:pointer}
 .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.dir{display:flex;gap:14px;margin-top:10px;font-size:13px}.dir button{border:none;background:none;color:var(--muted);padding:2px 0;font:inherit;cursor:pointer;border-bottom:2px solid transparent}
+.dir button.on{color:var(--fg);font-weight:700;border-bottom-color:var(--accent)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
 .row{display:flex;align-items:center;gap:8px}.name{font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere}.tk{color:var(--muted);font-weight:400;font-size:13px}
+.en{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.new{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--chip);color:var(--accent);font-size:11px;font-weight:700;vertical-align:1px}
 .pct{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--muted)}
 .idio{font-size:13px;color:var(--muted);margin-top:2px}.idio b{font-variant-numeric:tabular-nums}
 .reason{margin-top:6px;font-size:14px}.reason a{color:var(--accent);font-size:12px;text-decoration:none}
 .na{color:var(--muted);font-size:13px}
 .x{font-size:13px;color:var(--muted);margin-top:4px}
-.news{margin-top:6px;font-size:13px;line-height:1.45}.news .lb{color:var(--muted);font-size:12px}
-.news a{color:var(--accent);text-decoration:none;display:block;overflow-wrap:anywhere}.news .src{color:var(--muted);font-size:11px}
+.news{margin-top:6px;font-size:13px;line-height:1.45}
+.news summary{color:var(--muted);font-size:12px;cursor:pointer;list-style:none;display:inline-block;padding:2px 0}
+.news summary::-webkit-details-marker{display:none}.news summary::after{content:" ▾"}.news[open] summary::after{content:" ▴"}
+.news a{color:var(--accent);text-decoration:none;display:block;overflow-wrap:anywhere;margin-top:2px}.news .src{color:var(--muted);font-size:11px}
 .star{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);padding:0 2px;line-height:1}.star.on{color:#f5b301}
 .empty,.more{color:var(--muted);text-align:center;padding:16px 0;font-size:14px}
 .sec{font-weight:700;font-size:15px;margin:16px 0 6px}.notice{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;margin-top:8px}
@@ -42,29 +48,34 @@ input:focus{border-color:var(--accent)}
 .legend{font-size:11px;color:var(--muted);margin-top:6px}.legend span{margin-right:8px}
 .term{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0}
 .term b{font-size:15px}.term .tc{font-size:11px;color:var(--muted);margin-left:6px}.term p{margin:4px 0 0;font-size:14px}
-.note{color:var(--muted);font-size:12px;margin-top:16px;line-height:1.6}
+.note{color:var(--muted);font-size:12px;margin-top:16px;line-height:1.6}.note a{color:var(--accent);text-decoration:none}
+.back{display:block;margin-top:14px;font-size:13px;color:var(--accent);text-decoration:none}
 </style></head><body><div class="wrap">
 <h1>🔎 종목 검색 · 📅 일정 · 📖 용어</h1>
 <div class="sub" id="sub">데이터 불러오는 중…</div>
-<div class="search"><input id="q" placeholder="예: 엔비디아, NVDA, 스페이스X" autocomplete="off">
-<div class="tabs"><button class="tab on" data-v="all">전체</button><button class="tab" data-v="fav">⭐ 내 관심종목 <span id="fc"></span></button><button class="tab" data-v="sch">📅 일정</button><button class="tab" data-v="glo">📖 용어</button></div></div>
+<div class="search"><input id="q" placeholder="예: 엔비디아, NVDA, 앤트로픽" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="tabs"><button class="tab on" data-v="all">전체</button><button class="tab" data-v="fav">⭐ 내 관심종목 <span id="fc"></span></button><button class="tab" data-v="sch">📅 일정</button><button class="tab" data-v="glo">📖 용어</button></div>
+<div class="dir" id="dir"><button class="on" data-d="all">크게 움직인 순</button><button data-d="up">오른 종목</button><button data-d="down">내린 종목</button></div></div>
 <div id="list"></div>
-<div class="note">
-• <b>고유</b> = 시장(S&amp;P500)·업종 ETF 영향을 뺀 기업 자체 등락 추정치 (2요인 모델, 프로그램 계산)<br>
+<div class="note" id="note">
+• <b>고유</b> = 시장(S&amp;P500)과 같은 업종 종목들의 평균 움직임을 뺀, 그 기업만의 등락 추정치 (프로그램 계산)<br>
 • <b>설명 3단계</b> (고유 등락 크기 기준): 1%p 미만 = 시장·업종 흐름 문장 · 1~3%p = 흐름 대비 강세·약세 + 관련 뉴스 · 3%p 이상 = 기업 자체 움직임<br>
 • <b>AI 원인 조사</b>: 등락률 ±3% 이상 또는 고유 ±3%p 이상 종목 (출처 확인, 못 찾으면 "뚜렷한 단일 촉매 확인 안 됨")<br>
 • 📊 문장과 숫자는 프로그램이 계산, → 요인은 AI 가 조사하고 프로그램이 검증<br>
 • <b>관련 뉴스</b>는 그 종목에 연결된 해당 거래일 기사로, AI 검증을 거치지 않은 참고 자료예요. 원인으로 확인된 것은 아니에요<br>
-• 검색 대상: S&amp;P500 + 한국인 보유·매수 상위 개별 종목 (ETF 제외)<br>
+• <b>신규 상장</b> 종목은 거래 기록이 60일 쌓일 때까지 고유 등락을 계산하지 않아요 (등락률·뉴스·원인 조사는 그대로)<br>
+• 검색 대상: S&amp;P500 + 한국인 보유·매수 상위 개별 종목 + 최근 상장한 주요 종목 (ETF 제외)<br>
 • 관심종목은 텔레그램 계정에 저장되어 휴대폰·PC 텔레그램에서 같이 보입니다<br>
 • 정보 제공 목적이며 투자 권유가 아닙니다
-</div></div>
+</div>
+<a class="back" href="../latest.html">📰 오늘 심화판 보기</a>
+</div>
 <script>
 const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
 const CS=TG&&TG.CloudStorage&&TG.isVersionAtLeast&&TG.isVersionAtLeast("6.9")?TG.CloudStorage:null;
 if(TG){document.body.classList.add("tg");TG.ready();TG.expand();}
 const TOP_N=30;
-let D=[],fav=[],view="all",S=null;
+let D=[],fav=[],view="all",dir="all",S=null;
 const WD="일월화수목금토";
 function dayLabel(ds){if(!ds)return"";const[y,m,d]=ds.split("-").map(Number);const w=new Date(Date.UTC(y,m-1,d)).getUTCDay();return`${WD[w]} ${String(m).padStart(2,"0")}/${String(d).padStart(2,"0")}`;}
 function evHtml(e,withDay){
@@ -80,18 +91,32 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const cls=p=>Math.abs(p)<0.05?"flat":p>0?"up":"down";
 const sg=(p,u)=>(Math.abs(p)<0.05?"0.0":(p>0?"+":"")+p.toFixed(1))+u;
 const norm=s=>String(s||"").toLowerCase().replace(/\s+/g,"");
+const md=ds=>{const p=String(ds||"").split("-");return p.length===3?`${Number(p[1])}/${Number(p[2])}`:"";};
 function save(){const v=JSON.stringify(fav);try{localStorage.setItem("mb_fav",v)}catch(e){}if(CS)CS.setItem("mb_fav",v);if(TG&&TG.HapticFeedback)TG.HapticFeedback.selectionChanged();}
-function card(r){
+// 검색 순위: 티커 일치 → 이름 일치 → 티커로 시작 → 이름으로 시작 → 이름에 포함 → 별칭(제품명·옛 이름) → 티커에 포함. -1 = 해당 없음
+function rank(r,q){
+ const t=norm(r.t),k=norm(r.k),n=norm(r.n);
+ if(t===q)return 0;if(k===q||n===q)return 1;if(t.startsWith(q))return 2;if((k&&k.startsWith(q))||n.startsWith(q))return 3;
+ if((k&&k.includes(q))||n.includes(q))return 4;
+ if(r.a&&String(r.a).split("|").some(a=>norm(a).includes(q)))return 5;
+ return q.length>1&&t.includes(q)?6:-1;
+}
+function card(r,openNews){
  const on=fav.includes(r.t);
- const idio=r.i===null||r.i===undefined?`<div class="idio">고유 등락 계산 안 됨 (이력 부족)</div>`
+ const isNew=(r.i===null||r.i===undefined)&&r.nd;
+ const idio=r.i===null||r.i===undefined
+  ?(isNew?`<div class="idio">상장 ${r.nd}거래일째${r.fd?` (첫 거래 ${md(r.fd)})`:""} · 고유 등락은 거래 기록이 60일 쌓이면 계산해요</div>`
+         :`<div class="idio">고유 등락 계산 안 됨 (이력 부족)</div>`)
   :`<div class="idio">고유 <b class="${cls(r.i)}">${sg(r.i,"%p")}</b> · 업종 기준 ${esc(r.bm)}</div>`;
  const x=r.x?`<div class="x">📊 ${esc(r.x)}</div>`:"";
  let rs="";
  if(r.r)rs=`<div class="reason">→ ${esc(r.r)} ${r.u?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.s||"출처")}</a>`:""}</div>`;
  else if(r.rs==="pending")rs=`<div class="reason na">→ 요인 조사 중이에요 (잠시 후 다시 열어 보세요)</div>`;
  else if(Math.abs(r.p)>=3||Math.abs(r.i||0)>=3)rs=`<div class="reason na">→ 오늘 요인 조사 대상이 아니에요</div>`;
- const nw=(r.nw||[]).length?`<div class="news"><span class="lb">관련 뉴스</span>${r.nw.map(n=>`<a href="${esc(n.u)}" target="_blank" rel="noopener">· ${esc(n.h)} <span class="src">${esc([n.d,n.s].filter(Boolean).join(" · "))}</span></a>`).join("")}</div>`:"";
- const title=r.k?`${esc(r.k)} <span class="tk">${esc(r.t)}</span>`:`${esc(r.n)} <span class="tk">${esc(r.t)}</span>`;
+ const nws=r.nw||[];
+ const nw=nws.length?`<details class="news"${openNews?" open":""}><summary>관련 뉴스 ${nws.length}건 (영문 · 참고용)</summary>${nws.map(n=>`<a href="${esc(n.u)}" target="_blank" rel="noopener">· ${esc(n.h)} <span class="src">${esc([n.d,n.s].filter(Boolean).join(" · "))}</span></a>`).join("")}</details>`:"";
+ const badge=isNew?`<span class="new">신규 상장</span>`:"";
+ const title=r.k?`${esc(r.k)} <span class="tk">${esc(r.t)}</span>${badge}<span class="en">${esc(r.n)}</span>`:`${esc(r.n)} <span class="tk">${esc(r.t)}</span>${badge}`;
  return `<div class="card"><div class="row"><button class="star ${on?"on":""}" data-t="${esc(r.t)}" aria-label="관심종목">${on?"★":"☆"}</button>
  <div class="name">${title}</div><div class="pct ${cls(r.p)}">${sg(r.p,"%")}</div></div>${idio}${x}${rs}${nw}</div>`;
 }
@@ -122,7 +147,7 @@ function schedHtml(){
  if(!S)return `<div class="empty">일정 정보가 없어요</div>`;
  let h=S.notice?`<div class="notice">${esc(S.notice)}</div>`:"";
  const C=S.calendar;
- if(C){SEL=SEL||C.today;return h+calHtml(C)+dayHtml(C,SEL)+`<div class="note">• 달력은 이번 주 월요일부터 2주 · 시간은 한국시간 · 💼 실적 예정일은 미국 날짜 기준 비공식 정보예요</div>`;}
+ if(C){SEL=SEL||C.today;return h+calHtml(C)+dayHtml(C,SEL)+`<div class="note">• 달력은 이번 주 월요일부터 2주 · 날짜 칸을 누르면 그날 일정이 나와요 · 시간은 한국시간<br>• 💼 실적 예정일은 미국 날짜 기준 비공식 정보예요</div>`;}
  h+=`<div class="sec">📅 오늘 일정 · 한국시간</div>`+((S.today||[]).length?S.today.map(e=>evHtml(e,false)).join(""):`<div class="empty">오늘 24시간 내 확인된 주요 이벤트 없음</div>`);
  if((S.week||[]).length)h+=`<div class="sec">📆 이번 주 빅 이벤트</div>`+S.week.map(e=>evHtml(e,true)).join("");
  if((S.checklist||[]).length)h+=`<div class="sec">⏰ 시간표</div>`+S.checklist.map(c=>`<div class="chk">${c.time_kst?`<b>${esc(c.time_kst)}</b> `:"• "}${esc(c.item)}</div>`).join("");
@@ -138,28 +163,38 @@ function gloHtml(){
  return h;
 }
 function render(){
+ const stock=view==="all"||view==="fav";
  $("#q").style.display=view==="sch"?"none":"";
- $("#q").placeholder=view==="glo"?"용어 검색 (예: CPI, 금리, 실적)":"예: 엔비디아, NVDA, 스페이스X";
+ $("#q").placeholder=view==="glo"?"용어 검색 (예: CPI, 금리, 실적)":"예: 엔비디아, NVDA, 앤트로픽";
+ $("#note").style.display=stock?"":"none";                      // 종목 설명은 종목 화면에서만
+ const q=stock?norm($("#q").value):"";
+ $("#dir").style.display=view==="all"&&!q?"":"none";            // 방향 고르기는 전체 목록에서만
  if(view==="sch"){$("#list").innerHTML=schedHtml();return;}
  if(view==="glo"){$("#list").innerHTML=gloHtml();return;}
- const q=norm($("#q").value);
  let rows=D;
- if(q)rows=D.filter(r=>norm(r.t).includes(q)||norm(r.n).includes(q)||norm(r.k).includes(q))
-          .sort((a,b)=>(norm(b.t)===q)-(norm(a.t)===q));
+ if(q)rows=D.map(r=>[rank(r,q),r]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);   // 같은 순위 안에서는 크게 움직인 순 유지
  if(view==="fav")rows=rows.filter(r=>fav.includes(r.t));
+ if(view==="all"&&!q&&dir!=="all")rows=rows.filter(r=>dir==="up"?r.p>=0.05:r.p<=-0.05);
  $("#fc").textContent=fav.length?`(${fav.length})`:"";
  const cut=view==="all"&&!q&&rows.length>TOP_N;
  const shown=cut?rows.slice(0,TOP_N):rows.slice(0,200);
- $("#list").innerHTML=shown.length?shown.map(card).join("")+(cut?`<div class="more">오늘 가장 크게 움직인 ${TOP_N}개 · 전체 ${D.length}개는 검색해 보세요</div>`:""):
-  `<div class="empty">${view==="fav"?"☆를 눌러 관심종목을 추가해 보세요":"검색 결과가 없어요 (S&P500·한국인 인기 개별 종목만 있어요)"}</div>`;
+ const what=dir==="up"?"가장 많이 오른":dir==="down"?"가장 많이 내린":"가장 크게 움직인";
+ const none=view==="fav"?(q?"관심종목 중에는 없어요":"☆를 눌러 관심종목을 추가해 보세요")
+  :q?"검색 결과가 없어요.<br>영문 티커(예: NVDA)로도 찾아보세요. S&amp;P500, 한국인 인기 종목, 최근 상장한 주요 종목만 있어요 (ETF 제외)"
+  :(dir==="up"?"오늘 오른 종목이 없어요":dir==="down"?"오늘 내린 종목이 없어요":"표시할 종목이 없어요");
+ $("#list").innerHTML=shown.length?shown.map(r=>card(r,shown.length<=3)).join("")+(cut?`<div class="more">오늘 ${what} ${TOP_N}개 · 전체 ${D.length}개는 검색해 보세요</div>`:""):
+  `<div class="empty">${none}</div>`;
 }
 $("#q").addEventListener("input",render);
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));b.classList.add("on");
  if((view==="glo")!==(b.dataset.v==="glo"))$("#q").value="";view=b.dataset.v;render()});
+document.querySelectorAll("#dir button").forEach(b=>b.onclick=()=>{dir=b.dataset.d;document.querySelectorAll("#dir button").forEach(x=>x.classList.toggle("on",x===b));render()});
 $("#list").addEventListener("click",e=>{const dc=e.target.closest(".day");if(dc){SEL=dc.dataset.d;render();return;}
  const b=e.target.closest(".star");if(!b)return;const t=b.dataset.t;
  fav=fav.includes(t)?fav.filter(x=>x!==t):[...fav,t];save();render()});
-{const tq=new URLSearchParams(location.search).get("tab");if(tq==="sch"||tq==="glo"){view=tq;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.v===tq));}}
+{const P=new URLSearchParams(location.search),tq=P.get("tab"),sq=P.get("q");
+ if(tq==="sch"||tq==="glo"||tq==="fav"){view=tq;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.v===tq));}
+ if(sq&&view!=="sch")$("#q").value=sq.slice(0,40);}                     // 심화판에서 종목을 눌러 들어온 경우 (?q=티커)
 fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  D=j.items||[];
  S=j.schedule||null;
