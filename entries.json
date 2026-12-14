@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-15",
+  "path": "2026/12/15.html",
+  "kind": "daily",
+  "kind_label": "데일리",
+  "one_liner": "AI 투자 불안에 반도체가 무너지며 반등 시도가 하루 만에 꺾였습니다",
+  "score": 25,
+  "label": "RISK OFF"
+ },
+ {
   "date": "2026-12-14",
   "path": "2026/12/14-weekly.html",
   "kind": "weekly",
