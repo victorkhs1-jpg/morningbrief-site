@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-28",
+  "path": "2026/12/28-weekly.html",
+  "kind": "weekly",
+  "kind_label": "주간 프리뷰",
+  "one_liner": "지난주는 대형 기술주 중심으로 올랐지만 반도체는 중국 수출 규제 우려로 밀렸습니다. 이번 주는 연준 회의록과 칩 수출 법안 서명 여부가 관전 포인트입니다.",
+  "score": 62,
+  "label": "RISK ON"
+ },
+ {
   "date": "2026-12-27",
   "path": "2026/12/27-sunday.html",
   "kind": "sunday",
