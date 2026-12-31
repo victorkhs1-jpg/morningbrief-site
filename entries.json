@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-31",
+  "path": "2026/12/31.html",
+  "kind": "daily",
+  "kind_label": "데일리",
+  "one_liner": "연말 뉴욕증시가 사흘째 밀렸습니다. 반도체와 중소형주가 약했고 보안주는 올랐습니다.",
+  "score": 27,
+  "label": "RISK OFF"
+ },
+ {
   "date": "2026-12-30",
   "path": "2026/12/30.html",
   "kind": "daily",
