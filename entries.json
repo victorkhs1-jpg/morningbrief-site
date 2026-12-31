@@ -1,5 +1,14 @@
 [
  {
+  "date": "2027-01-01",
+  "path": "2027/01/01.html",
+  "kind": "daily",
+  "kind_label": "데일리",
+  "one_liner": "2026년 마지막 거래일, 뉴욕증시가 나흘째 밀리며 한 해를 마쳤습니다.",
+  "score": 18,
+  "label": "EXTREME RISK OFF"
+ },
+ {
   "date": "2026-12-31",
   "path": "2026/12/31.html",
   "kind": "daily",
